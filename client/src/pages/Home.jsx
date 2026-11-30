@@ -1,87 +1,222 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  MapPin,
+  AlertTriangle,
+  CheckCircle2,
+  PlayCircle,
+  ShieldCheck,
+  Clock,
+} from "lucide-react";
+import "./Home.css";
 
-const WORDS = ["phone", "wallet", "bag", "keys", "watch", "laptop"];
-const FLOATERS = [
-  { e: "📱", style: { top: "12%", left: "6%", animationDelay: "0s" } },
-  { e: "👛", style: { top: "62%", left: "10%", animationDelay: "1s" } },
-  { e: "🎒", style: { top: "18%", right: "8%", animationDelay: "0.5s" } },
-  { e: "🔑", style: { top: "70%", right: "12%", animationDelay: "1.5s" } },
-  { e: "⌚", style: { top: "40%", left: "3%", animationDelay: "2s" } },
-  { e: "💻", style: { top: "42%", right: "3%", animationDelay: "0.8s" } },
+// 👇 बाद में YouTube वीडियो अपलोड करने के बाद उसकी Video ID यहाँ डाल दें (जैसे: "dQw4w9WgXcQ")
+const DEMO_VIDEO_ID = "";
+
+const STATIONS = [
+  {
+    id: "#01",
+    name: "Main Campus Gate Security",
+    details: "Security Officer In-Charge · 24/7 Open",
+    count: "14 items currently safeguarded",
+  },
+  {
+    id: "#02",
+    name: "Central Library Helpdesk",
+    details: "Floor 1 Entrance · 08:00 AM - 11:00 PM",
+    count: "8 items currently safeguarded",
+  },
+  {
+    id: "#03",
+    name: "Dean Student Welfare (DSW)",
+    details: "Student Affairs Building Room 104",
+    count: "High-value vault (Laptops & Cash)",
+  },
 ];
 
-const FEATURES = [
-  { icon: "🤖", cls: "f1", title: "AI Auto Tags", text: "Photo daalte hi AI item ko pehchan kar tags bana deta hai." },
-  { icon: "📍", cls: "f2", title: "Map Location", text: "Item kahan rakha hai, map par pin lagao ya area ka naam likho." },
-  { icon: "⚡", cls: "f3", title: "Smart Match", text: "Aapke shabdon ko items se match karke best result upar dikhata hai." },
-  { icon: "🏆", cls: "f4", title: "Karma Points", text: "Madad karne walon ko rating aur points milenge (jald aa raha hai)." },
-];
-
-const STEPS = [
-  { n: 1, title: "Photo ya description", text: "Finder photo upload karta hai, seeker likhta hai kya khoya." },
-  { n: 2, title: "Location chuno", text: "Map par landmark ya area select karo." },
-  { n: 3, title: "Match mil gaya!", text: "AI aas-paas ke items me se sabse milta hua dikhata hai." },
+const ACTIVITY_FEED = [
+  {
+    type: "found",
+    title: "Found: Black Leather Wallet",
+    sub: "Dropped at Main Campus Gate Security · Verified Handover",
+    btnText: "Search & Claim",
+    link: "/search?q=wallet",
+  },
+  {
+    type: "lost",
+    title: "Lost: Wireless Earphones",
+    sub: "Last seen near Central Library · Active Email Alert",
+    btnText: "I Found This",
+    link: "/found",
+  },
+  {
+    type: "claim",
+    title: "Match Alert Active: Smartphone",
+    sub: "AI auto-tag & proximity radar scanning nearby uploads",
+    btnText: "Check Matches",
+    link: "/search",
+  },
 ];
 
 export default function Home() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % WORDS.length), 1800);
-    return () => clearInterval(t);
-  }, []);
+  const scrollToVideo = () => {
+    document.getElementById("demo-video-section")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <>
-      <section className="hero">
-        <div className="blob b1" /><div className="blob b2" /><div className="blob b3" />
-        {FLOATERS.map((f, k) => (
-          <span className="floater" key={k} style={f.style}>{f.e}</span>
-        ))}
-
-        <div className="hero-content">
-          <span className="pill">✨ AI Powered Lost &amp; Found</span>
+    <div className="home-dash">
+      {/* 1. Blue Hero Banner */}
+      <section className="dash-hero">
+        <div className="dash-hero-left">
+          <div className="hero-portal-pill">● Official University Geolocation Portal</div>
           <h1>
-            Aapka <span className="rotator" key={i}>{WORDS[i]}</span> kho gaya?
-            <br />Ab <span className="grad-text">milega!</span>
+            Found<span>It</span> — Lost on Campus? Pin, Match &amp; Recover.
           </h1>
-          <p>Photo daalo, location batao, baaki kaam AI karega. Seconds me apna samaan dhundho.</p>
-          <div className="hero-actions">
-            <Link className="btn btn-white btn-lg pulse" to="/search">🔍 Mera item kho gaya</Link>
-            <Link className="btn btn-outline btn-lg" to="/found">📦 Mujhe item mila</Link>
+          <p>
+            Instant GPS-tagged reporting, AI auto-tagging, real-time alerts, and Gmail match
+            notifications. <b>Together We Recover Fast!</b>
+          </p>
+          <div className="hero-btn-row">
+            <Link to="/search" className="hbtn hbtn-red">
+              <AlertTriangle size={16} /> REPORT LOST ITEM
+            </Link>
+            <Link to="/found" className="hbtn hbtn-green">
+              <CheckCircle2 size={16} /> REPORT FOUND ITEM
+            </Link>
+            <button onClick={scrollToVideo} className="hbtn hbtn-outline">
+              <PlayCircle size={16} /> Watch App Guide
+            </button>
           </div>
+        </div>
+
+        <div className="hero-right-badge">
+          <span className="recovery-pill">● 98% Recovery</span>
+          <MapPin size={34} color="#60a5fa" />
+          <div className="geohub-label">CAMPUS GEOHUB</div>
         </div>
       </section>
 
-      <h2 className="home-title">Kyun <span className="grad-text">FoundIT</span>?</h2>
-      <section className="features">
-        {FEATURES.map((f) => (
-          <div className={`feature ${f.cls}`} key={f.title}>
-            <div className="feature-icon">{f.icon}</div>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </div>
-        ))}
-      </section>
-
-      <h2 className="home-title">Kaise <span className="grad-text">kaam karta hai</span></h2>
-      <section className="how">
-        {STEPS.map((s) => (
-          <div className="how-step" key={s.n}>
-            <div className="how-n">{s.n}</div>
+      {/* 2. How to Use Demo Video Section */}
+      <section className="dash-card" id="demo-video-section">
+        <div className="map-card-header">
+          <div className="map-title-group">
+            <div className="map-icon-box">
+              <PlayCircle size={20} />
+            </div>
             <div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <h2>
+                How to Use FoundIT <span className="radar-tag">Demo Video</span>
+              </h2>
+              <p>Step-by-step guide: Report lost/found items, AI search &amp; Gmail alerts</p>
             </div>
           </div>
-        ))}
+        </div>
+
+        <div className="video-wrapper">
+          {DEMO_VIDEO_ID ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${DEMO_VIDEO_ID}`}
+              title="How to use FoundIT"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <div className="video-placeholder">
+              <PlayCircle size={52} color="#60a5fa" />
+              <h3>Demo Video Coming Soon</h3>
+              <p>How to report lost/found items &amp; get instant Gmail alerts</p>
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="cta">
-        <h2>Kisi ki madad karna chahte ho?</h2>
-        <p>Agar aapko koi samaan mila hai, to 30 second me upload kar do.</p>
-        <Link className="btn btn-white btn-lg" to="/found">📦 Found item daalo</Link>
+      {/* 3. Quick Action Banners */}
+      <section className="quick-banners">
+        <Link to="/search" className="qbanner red">
+          <div className="qbanner-icon">
+            <AlertTriangle size={20} />
+          </div>
+          <div>
+            <h3>Lost something?</h3>
+            <p>Search AI-tagged items or set an instant Gmail alert →</p>
+          </div>
+        </Link>
+
+        <Link to="/found" className="qbanner green">
+          <div className="qbanner-icon">
+            <CheckCircle2 size={20} />
+          </div>
+          <div>
+            <h3>Found something?</h3>
+            <p>Upload a photo and pin location in 30 seconds →</p>
+          </div>
+        </Link>
       </section>
-    </>
+
+      {/* 4. Bottom 2-Column Grid */}
+      <section className="bottom-grid">
+        <div className="dash-card">
+          <div className="section-head">
+            <div>
+              <h3>Live Campus Activity Feed</h3>
+              <p>Real-time incident reports, matched claims &amp; alerts</p>
+            </div>
+            <span className="sync-pill">● Active Sync: Live</span>
+          </div>
+
+          <div className="feed-list">
+            {ACTIVITY_FEED.map((item, idx) => (
+              <div className={`feed-item ${item.type}`} key={idx}>
+                <div className="feed-left">
+                  <div className="feed-icon">
+                    {item.type === "found" ? (
+                      <ShieldCheck size={18} />
+                    ) : item.type === "lost" ? (
+                      <AlertTriangle size={18} />
+                    ) : (
+                      <Clock size={18} />
+                    )}
+                  </div>
+                  <div>
+                    <div className="feed-title">{item.title}</div>
+                    <div className="feed-sub">{item.sub}</div>
+                  </div>
+                </div>
+                <Link to={item.link} className="feed-action">
+                  {item.btnText}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="dash-card">
+          <div className="section-head">
+            <div>
+              <h3>Verified Drop-off Stations</h3>
+              <p>24/7 Monitored campus handover desks</p>
+            </div>
+          </div>
+
+          <div className="station-list">
+            {STATIONS.map((st) => (
+              <div className="station-row" key={st.id}>
+                <div className="station-num">{st.id}</div>
+                <div className="station-info">
+                  <h4>{st.name}</h4>
+                  <p>{st.details}</p>
+                  <div className="station-count">● {st.count}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="tip-box">
+            <b>Tip for Claimants:</b> Always bring your University ID Card and unlock passcodes
+            when visiting security drop-off stations.
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

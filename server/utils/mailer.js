@@ -59,5 +59,43 @@ async function checkAndNotifyAlerts(newItem) {
       );
 
       if (isTextMatch && dist <= alert.radiusKm) {
+        const frontendUrl = process.env.FRONTEND_URL || "https://project-expo1.vercel.app";
+
         await sendEmailViaScript({
-          to
+          to: alert.email,
+          subject: `FoundIT Alert: Matching item found for ${alert.query}`,
+          html: `
+            <div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 520px; line-height: 1.6;">
+              <p>Hi,</p>
+              <p>Aapke search alert <b>"${alert.query}"</b> se match karta hua ek naya item FoundIT par upload hua hai.</p>
+              <p><b>Item Description:</b> ${newItem.description || "Details available on portal"}</p>
+              ${
+                newItem.imageUrl
+                  ? `<p><img src="${newItem.imageUrl}" width="240" style="border-radius:8px; border:1px solid #e2e8f0;" /></p>`
+                  : ""
+              }
+              <p>
+                <a href="${frontendUrl}/search"
+                   style="display:inline-block; background:#2563eb; color:#ffffff; padding:10px 16px; border-radius:6px; text-decoration:none; font-weight:bold;">
+                  View Item on FoundIT
+                </a>
+              </p>
+              <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;" />
+              <p style="font-size:12px; color:#64748b;">
+                Yeh email aapko isliye mila kyunki aapne FoundIT par is item ke liye alert set kiya tha.
+              </p>
+            </div>
+          `,
+        });
+
+        alert.notified = true;
+        await alert.save();
+        console.log("✅ Mail sent successfully to:", alert.email);
+      }
+    }
+  } catch (err) {
+    console.error("❌ Alert mail error:", err.message);
+  }
+}
+
+module.exports = { checkAndNotifyAlerts };
