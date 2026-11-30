@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../AuthContext.jsx";
+import founditLogo from "../logo.png";
 import "./Layout.css";
 
 export default function Layout({ children }) {
@@ -37,7 +38,7 @@ export default function Layout({ children }) {
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <Link to="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}>
           <img
-            src="/logo.png"
+            src={founditLogo}
             alt="FoundIT Recovery Service Logo"
             className="sidebar-logo-img"
           />

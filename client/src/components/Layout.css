@@ -393,3 +393,11 @@ body {
   margin-bottom: 8px;
   display: block;
 }
+.sidebar-logo-img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 8px;
+  display: block;
+}
