@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import {
-  MapPin,
   Home,
   Search,
   CheckCircle2,
@@ -37,9 +36,11 @@ export default function Layout({ children }) {
       {/* Dark Blue Sidebar */}
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <Link to="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}>
-          <div className="brand-icon">
-            <MapPin size={22} />
-          </div>
+          <img
+            src="/logo.png"
+            alt="FoundIT Recovery Service Logo"
+            className="sidebar-logo-img"
+          />
           <div className="brand-title">
             Found<span>It</span> <span className="brand-badge">GEO v2.4</span>
           </div>

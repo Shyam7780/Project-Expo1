@@ -383,3 +383,13 @@ body {
     padding: 16px;
   }
 }
+.sidebar-logo-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: #ffffff;
+  margin-bottom: 8px;
+  display: block;
+}
